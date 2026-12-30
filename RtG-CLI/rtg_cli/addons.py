@@ -11,8 +11,12 @@ from pathlib import Path
 from typing import Any
 
 from .configuration import AddonConfig, CliConfig
-from .diagnostics import Diagnostic, err_addon_not_found, err_addon_unavailable, err_internal
+from .diagnostics import Diagnostic, err_addon_not_found, err_addon_unavailable
 from .languages import LanguageManager
+
+
+class AddonLoadError(Exception):
+    """Raised when an addon program cannot be loaded or run."""
 
 
 @dataclass(frozen=True)
@@ -66,12 +70,12 @@ class PythonProgramInterface(ProgramCommandInterface):
                 spec.loader.exec_module(module)
                 self._module = module
         except Exception as e:
-            raise err_internal(f"Failed to load Python module {self.module_path}: {e}")
+            raise AddonLoadError(f"Failed to load Python module {self.module_path}: {e}")
 
     def execute(self, args: list[str]) -> int:
         if self._module and hasattr(self._module, "execute"):
             return self._module.execute(args)
-        raise err_internal(f"Module {self.module_path} has no execute function")
+        raise AddonLoadError(f"Module {self.module_path} has no execute function")
 
     def get_commands(self) -> list[str]:
         if self._module and hasattr(self._module, "get_commands"):
@@ -101,9 +105,9 @@ class JavaScriptProgramInterface(ProgramCommandInterface):
             )
             return result.returncode, result.stdout, result.stderr
         except FileNotFoundError:
-            raise err_internal("Node.js not found. Required for JavaScript addons.")
+            raise AddonLoadError("Node.js not found. Required for JavaScript addons.")
         except Exception as e:
-            raise err_internal(f"Error executing JavaScript: {e}")
+            raise AddonLoadError(f"Error executing JavaScript: {e}")
 
     def execute(self, args: list[str]) -> int:
         code, stdout, stderr = self._run_node(args)
@@ -177,7 +181,12 @@ class AddonRegistry:
             self._addons[addon_id] = metadata
 
             # Try to load program interface
-            interface = create_program_interface(addon_config, base_dir)
+            try:
+                interface = create_program_interface(addon_config, base_dir)
+            except AddonLoadError as e:
+                # A broken addon must not stop the rest of the CLI
+                print(f"Warning: addon '{addon_id}' was not loaded: {e}", file=sys.stderr)
+                continue
             if interface:
                 self._interfaces[addon_id] = interface
 

@@ -2,7 +2,7 @@
 
 Lenguaje de alto nivel para describir estructuras y proyectos basados en **RtG-Format**.
 
-> **Estado:** Diseño definido / implementación pendiente  
+> **Estado:** Implementación inicial funcional  
 > **Versión del lenguaje:** `2.0`
 > **Idioma:** Español (ES)
 
@@ -1430,11 +1430,11 @@ Modelo conceptual         DEFINIDO
 Conexiones                DEFINIDAS
 Propiedades               DEFINIDAS
 Attachments               DEFINIDOS
-Cache                     DISEÑADO
-VS Code extension         PLANIFICADA
-Compiler                  PENDIENTE
-Tests                     PENDIENTES
-Implementación            PENDIENTE
+Cache                     IMPLEMENTADO
+VS Code extension         INICIAL
+Compiler                  IMPLEMENTADO
+Tests                     DISPONIBLES
+Implementación            INICIAL
 ```
 
 ---

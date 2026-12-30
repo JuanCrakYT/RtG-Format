@@ -4,28 +4,28 @@ This catalog is generated from the repository tree by [`scripts/generate_documen
 
 **Scope:** all repository Markdown files except `old-files/` (immutable historical archive) and vendored/generated `node_modules/`. Inclusion here does not imply that every technical claim has been independently re-verified.
 
-**Documents indexed:** 269
+**Documents indexed:** 273
 
 ## Directory summary
 
-| Area                                    | Documents |
-| --------------------------------------- | --------: |
-| Assets                                  |         3 |
-| Block documentation                     |         1 |
-| Block reference pages                   |       128 |
-| Documentation: .github                  |         1 |
-| Encoding and compression                |         4 |
-| Examples and experiments                |         4 |
-| Format reference                        |         6 |
-| Guides, standards, and templates        |        14 |
-| Localized RtG-CLI runtime content       |        58 |
-| Part and connection-point catalogs      |        18 |
-| Research                                |         4 |
-| Root documentation and project policies |         8 |
-| RtG Language documentation              |        11 |
-| RtG-CLI documentation                   |         4 |
-| RtG-Preview documentation               |         1 |
-| Tooling                                 |         4 |
+| Area | Documents |
+| --- | ---: |
+| Assets | 3 |
+| Block documentation | 1 |
+| Block reference pages | 128 |
+| Documentation: .github | 1 |
+| Encoding and compression | 4 |
+| Examples and experiments | 4 |
+| Format reference | 6 |
+| Guides, standards, and templates | 14 |
+| Localized RtG-CLI runtime content | 58 |
+| Part and connection-point catalogs | 18 |
+| Research | 4 |
+| Root documentation and project policies | 8 |
+| RtG Language documentation | 11 |
+| RtG-CLI documentation | 8 |
+| RtG-Preview documentation | 1 |
+| Tooling | 4 |
 
 ## Individual documents
 
@@ -333,6 +333,10 @@ This catalog is generated from the repository tree by [`scripts/generate_documen
 - [`RtG-CLI/docs/ARCHITECTURE.md`](../RtG-CLI/docs/ARCHITECTURE.md) — Component-specific or subject-specific documentation
 - [`RtG-CLI/docs/COMMANDS.md`](../RtG-CLI/docs/COMMANDS.md) — Component-specific or subject-specific documentation
 - [`RtG-CLI/docs/README.md`](../RtG-CLI/docs/README.md) — Directory index and maintenance guide
+- [`RtG-CLI/en/help.en.md`](../RtG-CLI/en/help.en.md) — Component-specific or subject-specific documentation
+- [`RtG-CLI/en/rules.en.md`](../RtG-CLI/en/rules.en.md) — Component-specific or subject-specific documentation
+- [`RtG-CLI/es/help.es.md`](../RtG-CLI/es/help.es.md) — Component-specific or subject-specific documentation
+- [`RtG-CLI/es/rules.es.md`](../RtG-CLI/es/rules.es.md) — Component-specific or subject-specific documentation
 - [`RtG-CLI/README.md`](../RtG-CLI/README.md) — Directory index and maintenance guide
 
 ### RtG-Preview documentation
